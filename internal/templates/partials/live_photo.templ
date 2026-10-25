@@ -10,14 +10,13 @@ import (
 // It stays paused with nothing loaded (transparent, so the photo shows) and live-photo.ts plays
 // it after a second. It must be visible when play() is called: iOS 12 rejects play() on an
 // opacity:0 muted video with NotAllowedError.
-// cover (fork): image_fit is cover, so the clip crops the same way as the photo under it.
-templ LivePhoto(videoID, videoMimeType, videoOrientation, password string, boomerang, cover bool) {
+templ LivePhoto(videoID, videoMimeType, videoOrientation, password string, boomerang bool) {
 	if boomerang {
 		<video
 			data-live-photo
 			data-live-photo-boomerang
 			data-group={ fmt.Sprintf("live-photo-%s", videoID) }
-			class={ "frame--video--"+videoOrientation, "live-photo", templ.KV("live-photo--cover", cover) }
+			class={ "frame--video--"+videoOrientation, "live-photo" }
 			muted
 			loop
 			preload="none"
@@ -41,7 +40,7 @@ templ LivePhoto(videoID, videoMimeType, videoOrientation, password string, boome
 			data-live-photo
 			data-group={ fmt.Sprintf("live-photo-%s", videoID) }
 			data-live-photo-role="bottom"
-			class={ "frame--video--"+videoOrientation, "live-photo", "live-photo-bottom", templ.KV("live-photo--cover", cover) }
+			class={ "frame--video--"+videoOrientation, "live-photo", "live-photo-bottom" }
 			muted
 			playsinline
 			webkit-playsinline
@@ -62,7 +61,7 @@ templ LivePhoto(videoID, videoMimeType, videoOrientation, password string, boome
 			data-live-photo
 			data-group={ fmt.Sprintf("live-photo-%s", videoID) }
 			data-live-photo-role="top"
-			class={ "frame--video--"+videoOrientation, "live-photo", "live-photo-top", templ.KV("live-photo--cover", cover) }
+			class={ "frame--video--"+videoOrientation, "live-photo", "live-photo-top" }
 			autoplay
 			muted
 			playsinline

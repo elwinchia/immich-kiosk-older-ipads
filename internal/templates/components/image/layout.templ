@@ -8,7 +8,6 @@ import (
 	"github.com/damongolding/immich-kiosk/internal/templates/components"
 	"github.com/damongolding/immich-kiosk/internal/templates/partials"
 	"github.com/damongolding/immich-kiosk/internal/utils"
-	"net/url"
 	"strings"
 )
 
@@ -115,32 +114,25 @@ templ renderImage(viewData common.ViewData, imageData common.ViewImageData, tags
 	}
 }
 
+// renderLivePhoto (fork): the wrapper survives the outerHTML swap and carries the photo's fit, so
+// with cover the clip crops exactly like the photo under it, face-centred position included.
 templ renderLivePhoto(viewData common.ViewData, imageData common.ViewImageData) {
-	<div
-		style="display: none"
-		hx-get={ livePhotoURL(viewData, imageData) }
-		hx-swap="outerHTML"
-		hx-trigger="load, every 1s"
-		hx-request='{"timeout":5000}'
-		hx-vals="js:{poll_count: parseInt(this.dataset.pollCount || 0)}"
-		hx-on::after-request="this.dataset.pollCount = parseInt(this.dataset.pollCount || 0) + 1"
-	></div>
-}
-
-// livePhotoURL builds the /live/ request; fit=cover makes the clip crop like the photo under it.
-func livePhotoURL(viewData common.ViewData, imageData common.ViewImageData) string {
-	params := url.Values{}
-	if viewData.LivePhotoBoomerang {
-		params.Set("boomerang", "true")
-	}
-	if viewData.ImageFit == "cover" {
-		params.Set("fit", "cover")
-	}
-	u := "/live/" + imageData.ImmichAsset.LivePhotoVideoID
-	if len(params) > 0 {
-		u += "?" + params.Encode()
-	}
-	return u
+	{{ cover := viewData.ImageFit == "cover" }}
+	<div class={ "live-photo-wrap", templ.KV("live-photo-wrap--cover", cover), templ.KV(smartCover(imageData.ImmichAsset), cover) }>
+		<div
+			style="display: none"
+			if viewData.LivePhotoBoomerang {
+				hx-get={ "/live/" + imageData.ImmichAsset.LivePhotoVideoID + "?boomerang=true" }
+			} else {
+				hx-get={ "/live/" + imageData.ImmichAsset.LivePhotoVideoID }
+			}
+			hx-swap="outerHTML"
+			hx-trigger="load, every 1s"
+			hx-request='{"timeout":5000}'
+			hx-vals="js:{poll_count: parseInt(this.dataset.pollCount || 0)}"
+			hx-on::after-request="this.dataset.pollCount = parseInt(this.dataset.pollCount || 0) + 1"
+		></div>
+	</div>
 }
 
 // renderSingleImage renders a single image with its background and metadata.

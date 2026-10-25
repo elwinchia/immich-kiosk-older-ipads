@@ -9,6 +9,11 @@
     will-change: opacity;
 }
 
+/* fork: image_fit cover, crops like the photo underneath */
+.live-photo--cover {
+    object-fit: cover;
+}
+
 .live-photo-fade {
     opacity: 0;
 }

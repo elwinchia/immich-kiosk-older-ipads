@@ -5,6 +5,7 @@
     height: 100%;
     margin: 0 auto;
     opacity: 1;
+    pointer-events: none; /* fork: taps go to the navigation layer */
     transition: opacity 0.5s linear;
     will-change: opacity;
 }

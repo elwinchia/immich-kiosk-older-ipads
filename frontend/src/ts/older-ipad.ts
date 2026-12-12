@@ -147,4 +147,32 @@ function startInsertedVideos(root: Element): void {
     });
 }
 
-export { olderIPadDebug, releaseMedia, scheduleOlderIPadReload, startInsertedVideos };
+/**
+ * With `older_ipad_debug=true`, shows what each tap lands on and whether iOS turned it
+ * into a click, so a tap that does not navigate can be traced on the device.
+ */
+function logTaps(): void {
+    if (!/[?&]older_ipad_debug=(true|1)\b/.test(window.location.search)) return;
+    const describe = (t: EventTarget | null): string => {
+        if (!(t instanceof Element)) return String(t);
+        return t.id ? `${t.tagName}#${t.id}` : `${t.tagName}.${t.className}`;
+    };
+    document.addEventListener(
+        "touchend",
+        (e) => olderIPadDebug(`touchend ${describe(e.target)}`),
+        true,
+    );
+    document.addEventListener(
+        "click",
+        (e) => olderIPadDebug(`click ${describe(e.target)}`),
+        true,
+    );
+}
+
+export {
+    logTaps,
+    olderIPadDebug,
+    releaseMedia,
+    scheduleOlderIPadReload,
+    startInsertedVideos,
+};

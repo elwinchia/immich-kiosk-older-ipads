@@ -5,8 +5,24 @@
     height: 100%;
     margin: 0 auto;
     opacity: 1;
+    pointer-events: none; /* fork: taps go to the navigation layer */
     transition: opacity 0.5s linear;
     will-change: opacity;
+}
+
+/* fork: holds the clip in place of the frame; with cover it crops like the photo underneath */
+.live-photo-wrap {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+}
+
+.live-photo-wrap--cover .live-photo {
+    object-fit: cover;
+    object-position: inherit;
 }
 
 .live-photo-fade {

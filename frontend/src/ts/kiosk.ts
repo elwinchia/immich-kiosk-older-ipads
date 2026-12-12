@@ -2,6 +2,7 @@ import { formatRFC3339 } from "date-fns/formatRFC3339";
 import htmx from "htmx.org";
 import "htmx-ext-sse";
 import {
+    logTaps,
     olderIPadDebug,
     releaseMedia,
     scheduleOlderIPadReload,
@@ -178,6 +179,7 @@ async function init(): Promise<void> {
             true,
         );
         olderIPadDebug(`older-iPad mode on, ${navigator.userAgent}`);
+        logTaps();
     }
 
     const MILLISECONDS_PER_SECOND = 1000;

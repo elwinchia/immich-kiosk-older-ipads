@@ -114,20 +114,25 @@ templ renderImage(viewData common.ViewData, imageData common.ViewImageData, tags
 	}
 }
 
+// renderLivePhoto (fork): the wrapper survives the outerHTML swap and carries the photo's fit, so
+// with cover the clip crops exactly like the photo under it, face-centred position included.
 templ renderLivePhoto(viewData common.ViewData, imageData common.ViewImageData) {
-	<div
-		style="display: none"
-		if viewData.LivePhotoBoomerang {
-			hx-get={ "/live/" + imageData.ImmichAsset.LivePhotoVideoID + "?boomerang=true" }
-		} else {
-			hx-get={ "/live/" + imageData.ImmichAsset.LivePhotoVideoID }
-		}
-		hx-swap="outerHTML"
-		hx-trigger="load, every 1s"
-		hx-request='{"timeout":5000}'
-		hx-vals="js:{poll_count: parseInt(this.dataset.pollCount || 0)}"
-		hx-on::after-request="this.dataset.pollCount = parseInt(this.dataset.pollCount || 0) + 1"
-	></div>
+	{{ cover := viewData.ImageFit == "cover" }}
+	<div class={ "live-photo-wrap", templ.KV("live-photo-wrap--cover", cover), templ.KV(smartCover(imageData.ImmichAsset), cover) }>
+		<div
+			style="display: none"
+			if viewData.LivePhotoBoomerang {
+				hx-get={ "/live/" + imageData.ImmichAsset.LivePhotoVideoID + "?boomerang=true" }
+			} else {
+				hx-get={ "/live/" + imageData.ImmichAsset.LivePhotoVideoID }
+			}
+			hx-swap="outerHTML"
+			hx-trigger="load, every 1s"
+			hx-request='{"timeout":5000}'
+			hx-vals="js:{poll_count: parseInt(this.dataset.pollCount || 0)}"
+			hx-on::after-request="this.dataset.pollCount = parseInt(this.dataset.pollCount || 0) + 1"
+		></div>
+	</div>
 }
 
 // renderSingleImage renders a single image with its background and metadata.
@@ -142,7 +147,10 @@ templ renderSingleImage(viewData common.ViewData, imageData common.ViewImageData
 
 		if livePhotos {
 			viewData.ImageEffect = "none"
-			viewData.ImageFit = "contain"
+			// fork: image_fit cover is kept so the photo and its clip fill the screen
+			if viewData.ImageFit != "cover" {
+				viewData.ImageFit = "contain"
+			}
 			viewData.BackgroundBlur = true
 		}
 	}}

@@ -11,6 +11,8 @@
     width: 100%;
     height: 100%;
     background-color: transparent;
+    /* fork: own compositing layer, so iOS keeps the tap area above a playing video's layer */
+    transform: translateZ(0);
 }
 
 #navigation-interaction-area--previous-asset,

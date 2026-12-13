@@ -46,6 +46,7 @@ URL: a text overlay then reports what the page is doing.
 | `older_ipad_reload` | `KIOSK_OLDER_IPAD_RELOAD` | `60` | minutes between full page reloads in older-iPad mode, `0` = off |
 | `older_ipad_debug` | (URL only) | `false` | on-screen debug overlay in older-iPad mode |
 | `live_photo_boomerang` | `KIOSK_LIVE_PHOTO_BOOMERANG` | `false` | Live Photos play forward then backward, looping (any mode) |
+| `sleep_tap_wake` | `KIOSK_SLEEP_TAP_WAKE` | `0` | minutes a tap keeps the screen awake during sleep mode (`sleep_start`/`sleep_end`), then it sleeps again; `0` = a tap does not wake it (any mode) |
 
 ## What older-iPad mode changes
 

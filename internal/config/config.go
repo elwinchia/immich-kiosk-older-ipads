@@ -240,6 +240,9 @@ type ClientData struct {
 	FullyScreenOrientation int `json:"fully_screen_orientation" query:"fully_screen_orientation" form:"fully_screen_orientation"`
 	// FullyScreenBrightness stores the screen brightness level from Fully Kiosk Browser
 	FullyScreenBrightness int `json:"fully_screen_brightness" query:"fully_screen_brightness" form:"fully_screen_brightness"`
+
+	// SleepWoken is sent while a tap has woken the screen during sleep mode (see SleepTapWake)
+	SleepWoken bool `json:"sleep_woken" query:"sleep_woken" form:"sleep_woken"`
 }
 
 type ImageLocation struct {
@@ -426,6 +429,8 @@ type Config struct {
 	SleepDimScreen bool `json:"sleepDimScreen" yaml:"sleep_dim_screen" mapstructure:"sleep_dim_screen" query:"sleep_dim_screen" form:"sleep_dim_screen" default:"false"`
 	// SleepDisable disable sleep via url queries
 	DisableSleep bool `json:"disableSleep" yaml:"disable_sleep" query:"disable_sleep" form:"disable_sleep" default:"false"`
+	// SleepTapWake is how many minutes a tap keeps the screen awake during sleep mode (0 disables tap-to-wake)
+	SleepTapWake int `json:"sleepTapWake" yaml:"sleep_tap_wake" mapstructure:"sleep_tap_wake" query:"sleep_tap_wake" form:"sleep_tap_wake" default:"0"`
 
 	// Transition which transition to use none|fade|cross-fade|slide-(up|right|down|left|random)|push-(up|right|down|left|random)
 	Transition string `json:"transition" yaml:"transition" mapstructure:"transition" query:"transition" form:"transition" default:"" lowercase:"true"`

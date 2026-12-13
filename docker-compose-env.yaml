@@ -60,6 +60,7 @@ services:
       # KIOSK_SLEEP_START: 22
       # KIOSK_SLEEP_END: 7
       # KIOSK_SLEEP_DIM_SCREEN: false
+      # KIOSK_SLEEP_TAP_WAKE: 0
       # Transition options
       KIOSK_TRANSITION: none
       KIOSK_FADE_TRANSITION_DURATION: 1

@@ -249,6 +249,10 @@
     "disable_sleep": {
       "type": "boolean"
     },
+    "sleep_tap_wake": {
+      "type": "integer",
+      "minimum": 0
+    },
     "transition": {
       "type": "string"
     },

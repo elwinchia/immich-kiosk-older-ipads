@@ -36,7 +36,7 @@ import {
     videoHandler,
 } from "./polling";
 import { tryRecoveryMode } from "./recovery";
-import { sleepMode } from "./sleep";
+import { initTapWake, isTapWoken, sleepMode } from "./sleep";
 import { preventSleep } from "./wakelock";
 import { weatherRotationPosition } from "./weather";
 
@@ -92,6 +92,7 @@ type KioskData = {
     downArrowAction: string;
     olderIPad: boolean;
     olderIPadReload: number;
+    sleepTapWake: number;
 };
 
 const MAX_FRAMES: number = 2 as const;
@@ -257,6 +258,8 @@ async function init(): Promise<void> {
     );
 
     addEventListeners();
+
+    initTapWake(kioskData.sleepTapWake);
 
     if (kioskData.livePhotos) livePhoto(kioskData.livePhotoLoopDelay);
 
@@ -672,6 +675,7 @@ type BrowserData = {
     fully_android_version?: string;
     fully_screen_orientation?: number;
     fully_screen_brightness?: number;
+    sleep_woken?: boolean;
 };
 
 /**
@@ -687,6 +691,10 @@ function clientData(): BrowserData {
         client_width: fullyKiosk.getDisplayDimensions().width,
         client_height: fullyKiosk.getDisplayDimensions().height,
     };
+
+    if (isTapWoken()) {
+        data.sleep_woken = true;
+    }
 
     if (kioskData.debug && fullyKiosk.fully !== undefined) {
         data.fully_version = fullyKiosk.fully.getFullyVersion();

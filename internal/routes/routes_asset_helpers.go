@@ -303,9 +303,14 @@ func getMemoriesAssetsCount(immichAsset *immich.Asset, requestConfig config.Conf
 	}
 }
 
-// isSleepMode checks if the kiosk should currently be in sleep mode based on configured sleep times
+// isSleepMode checks if the kiosk should currently be in sleep mode based on configured sleep times.
+// A client that a tap has woken (see isTapWoken) is never in sleep mode.
 func isSleepMode(requestConfig config.Config) bool {
 	if requestConfig.SleepStart == "" || requestConfig.SleepEnd == "" {
+		return false
+	}
+
+	if isTapWoken(requestConfig) {
 		return false
 	}
 
@@ -314,6 +319,12 @@ func isSleepMode(requestConfig config.Config) bool {
 	}
 
 	return false
+}
+
+// isTapWoken reports whether a tap has woken this client during sleep mode.
+// The client sends sleep_woken for sleep_tap_wake minutes after the tap; it is ignored when tap-to-wake is off.
+func isTapWoken(requestConfig config.Config) bool {
+	return requestConfig.SleepTapWake > 0 && requestConfig.ClientData.SleepWoken
 }
 
 // retrieveImage fetches a random image based on the picked image type.

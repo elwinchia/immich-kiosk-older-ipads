@@ -37,6 +37,7 @@ func Sleep(baseConfig *config.Config) echo.HandlerFunc {
 			"client_time", requestConfig.ClientData.ClientTime,
 			"Sleep start", requestConfig.SleepStart,
 			"Sleep end", requestConfig.SleepEnd,
+			"Sleep woken by tap", isTapWoken(requestConfig),
 		)
 
 		now := time.Now()
@@ -50,6 +51,9 @@ func Sleep(baseConfig *config.Config) echo.HandlerFunc {
 		}
 
 		sleepTime, _ := utils.IsSleepTime(requestConfig.SleepStart, requestConfig.SleepEnd, now)
+		if sleepTime && isTapWoken(requestConfig) {
+			sleepTime = false
+		}
 
 		runningInImmichFrame := c.Request().Header.Get("X-Requested-With") == "com.immichframe.immichframe"
 

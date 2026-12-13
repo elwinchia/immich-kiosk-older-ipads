@@ -81,6 +81,7 @@ layout: single # which layout to use. single | splitview | splitview-landscape |
 # sleep_start: 22 # sleep mode start time
 # sleep_end: 7 # sleep mode end time
 # sleep_dim_screen: false # dim screen when sleep mode is active (only works with Fully Kiosk Browser)
+# sleep_tap_wake: 0 # minutes a tap keeps the screen awake during sleep mode (0 = a tap does not wake it)
 sleep_icon: true
 
 ## Transition options
